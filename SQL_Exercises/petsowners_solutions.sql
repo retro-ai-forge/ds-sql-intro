@@ -86,11 +86,11 @@ WHERE t2.petid is null;*/
 -- 3. what is the most prevalent type of surgery?
 SELECT t.description, count(t.description) 
 FROM (
-SELECT p.petid, p.proceduretype, p.proceduresubcode, p2.description FROM procedurehistory p 
+SELECT p.proceduretype, p2.description FROM procedurehistory p 
 LEFT JOIN proceduredetails p2 
 ON p.proceduretype = p2.proceduretype AND p.proceduresubcode = p2.proceduresubcode
 WHERE p2.proceduretype = 'GENERAL SURGERIES'
-) t WHERE t.petid IS NOT NULL GROUP BY t.description 
+) t GROUP BY t.description 
 ORDER BY COUNT(t.description) DESC LIMIT 1;
 
 
