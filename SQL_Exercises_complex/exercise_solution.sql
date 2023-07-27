@@ -83,7 +83,6 @@ date < '2014-10-23' and flight.name in
 where start_city = 'Paris' and date > '2014-10-23'));
 
 /*
-8. Who is it?
 First perform a select on the flight table where the name is one of those who do not live in Paris. 
 Second, check for every person-residence pair if there is a corresponding flight. 
 For one there is no corresponding flight. Who is this person? Why is this person turning up in that list?
@@ -96,8 +95,9 @@ and date < '2014-10-23' and flight.name in
 (select flight.name from flight where start_city = 'Paris'
 and date > '2014-10-23'));
 
+
 /*
-9. What foreign keys are used in the table containing the messages and which is the referenced table?
+8. What foreign keys are used in the table containing the messages and which is the referenced table?
 */
 
 select * from messages where sent > '2014-10-20'
@@ -109,7 +109,7 @@ contract_sender_id and contract_reciever_id are foreign keys and they referr to 
 
 
 /*
-10. Try previous query using the primary key/foreign key connection instead of the name
+9. Try previous query using the primary key/foreign key connection instead of the name
 */
 
 select id from phone_contract where phone_contract.person_id
@@ -121,20 +121,20 @@ and flight.name in (select flight.name from flight
 where start_city = 'Paris' and date > '2014-10-23')));
 
 /*
-11. What are the names of the table containing the text messages and the one containing phone contracts?
+10. What are the names of the table containing the text messages and the one containing phone contracts?
 
 tables 'messages' and 'phone_contract'
 */
 
 /*
-12. Get all text messages which where sent between 2014-10-20 and 2014-10-25.
+11. Get all text messages which where sent between 2014-10-20 and 2014-10-25.
 */
 
 select * from messages where sent > '2014-10-20'
 and sent < '2014-10-25';
 
 /*
-13. Get all contract ids where the contract.person_id is equal to one of the persons from the results of question 7.
+12. Get all contract ids where the contract.person_id is equal to one of the persons from the results of question 7.
 */
 
 select * from messages where sent > '2014-10-20'
@@ -149,7 +149,7 @@ where start_city = 'Paris' and date > '2014-10-23'))));
 
 
 /*
-14 Get all text messages where the sent date between 2014-10-20 and 2014-10-25 and the contract_sender_id is 
+13. Get all text messages where the sent date between 2014-10-20 and 2014-10-25 and the contract_sender_id is 
 equal to the contract ids where the contract.person_id is equal to one of the persons from the results of question 7.
 */
 
@@ -165,7 +165,7 @@ where start_city = 'Paris' and date > '2014-10-23'))))
 order by sent;
 
 /*----------------------------------------------------------------
-16. Who are the thieves? Hint: Read the conversations as they a give a clear trace. 
+15. Who are the thieves? Hint: Read the conversations as they a give a clear trace. 
 Check the ids of sender and receiver of the message and look it up in the person tables!
 */
 
