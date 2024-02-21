@@ -20,6 +20,19 @@ FROM pets p
 GROUP BY  "name" 
 ORDER BY COUNT(petid) 
 LIMIT 1;
+-- least common, more general using subquery (replace MIN with MAX for most common)
+SELECT name, COUNT(petid) AS name_count
+FROM pets
+GROUP BY name
+HAVING COUNT(petid) = (
+    SELECT MIN(name_count)
+    FROM (
+        SELECT COUNT(petid) AS name_count
+        FROM pets
+        GROUP BY name
+    ) AS subquery
+);
+
 
 -- 3. what kind of pets do we have?
 SELECT DISTINCT kind FROM pets;
