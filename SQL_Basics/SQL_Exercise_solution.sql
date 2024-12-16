@@ -164,7 +164,7 @@ ORDER BY
 
 -- get sum of cases per gender per age GROUP
 SELECT 
-	avg(r.cases) AS average_number_of_cases,
+	sum(r.cases) AS total_number_of_cases,
 	g.name AS gender,
 	ab.range AS age_group 
 FROM 
