@@ -45,7 +45,7 @@ Expected output:
 Expected output (one possible approach): 
 ![expected output](image/../../images/1.7_different_kinds_per_owner.png)
 
-8. Do owners name their pets like owners? Hint: [Use INNER JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
+8. Do owners name their pets after themselves? If so, who are they? Find their names! Hint: [Use INNER JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
 
 Expected output: 
 ![expected output same name](image/../../images/1.8_same_name.png)
@@ -63,12 +63,12 @@ Expected output:
 
 ## Let's look at some of the procedures those pets had.
 
-1. Combine the tables with the procedure history and the procedure details. You might have to join tables based on more than one column...
+1. Combine the tables with the procedure history and the procedure details. You might have to join tables based on more than one column... Hint: Consider ALL petid's
 
 Expected output (one possible approach): 
 ![expected output](image/../../images/2.1_matching_tables.png)
 
-2. What pets didn't get rabies vaccination? Hint: [Use LEFT JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html), [Use ARRAY_AGG()](https://www.postgresql.org/docs/8.2/functions-aggregate.html) and [Use ALL()](https://www.postgresql.org/docs/9.1/functions-comparisons.html)
+2. What pets didn't get rabies vaccination? Hint: [Use LEFT JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html), [Use ARRAY_AGG()](https://www.postgresql.org/docs/8.2/functions-aggregate.html) and [Use ALL()](https://www.postgresql.org/docs/9.1/functions-comparisons.html).
    
 Expected output (first part): 
 ![expected output](image/../../images/2.2_no_rabies.png)
